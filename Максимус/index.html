@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Максимус, концепт сайту агенції нерухомості</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/onest@5/index.css">
+<style>
+:root{--night:#0f1a33;--deep:#17254a;--line:#33487a;--plaster:#ece8de;--mist:#9db0d4;--amber:#f4b860;--patina:#6fb3a2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--plaster);font:400 17px/1.6 "Onest Variable",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Unbounded Variable",system-ui,sans-serif;line-height:1.15;font-weight:500}
+h2{font-size:clamp(26px,3.6vw,42px);margin-bottom:32px}
+h3{font-size:19px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--patina);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.notice{background:var(--amber);color:var(--night);font-size:14px;text-align:center;padding:8px 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;flex-wrap:wrap}
+.logo{font-size:20px;text-decoration:none}
+nav{display:flex;gap:28px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mist)} nav a:hover{color:var(--plaster)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;padding-top:40px;border-bottom:1px solid var(--line)}
+.hero>div{padding-bottom:72px}
+h1{font-size:clamp(32px,4.8vw,62px)}
+.lead{color:var(--mist);max-width:46ch;margin:24px 0 32px;min-height:5em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+button{font:inherit;cursor:pointer;background:none;color:var(--plaster);border:1px solid var(--line);border-radius:40px;padding:10px 20px}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--night);font-weight:600}
+.cta{display:inline-block;border-bottom:2px solid var(--amber);text-decoration:none;font-size:20px;padding-bottom:4px}
+.house{width:100%;height:auto;display:block}
+.wall{fill:var(--deep)} .roof{fill:#2c5a58}
+.line,.sill,.frame{fill:none;stroke:var(--line);stroke-width:2}
+.sill{stroke-width:4}
+.glass,.shop path{fill:#0b1328;stroke:var(--line);stroke-width:2;transition:fill .5s}
+.win.on .glass{fill:var(--amber)} .win.on .frame{stroke:#8a5a1d}
+.win.on{filter:drop-shadow(0 0 10px rgba(244,184,96,.65))}
+.door{fill:#0b1328;stroke:var(--patina);stroke-width:2}
+.house text{fill:var(--plaster);font:500 14px "Unbounded Variable",sans-serif}
+section{padding:96px 0 0}
+.services{display:grid;grid-template-columns:repeat(2,1fr);column-gap:64px}
+.services article{border-top:1px solid var(--line);padding:26px 0 36px}
+.services p{color:var(--mist);margin-top:10px;max-width:48ch}
+.bar{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.list li[hidden]{display:none}
+.list svg{width:96px;height:72px;background:var(--deep);border-radius:48px 48px 4px 4px}
+.list p{color:var(--mist);font-size:15px}
+.price{font:500 20px "Unbounded Variable",sans-serif;color:var(--amber);white-space:nowrap}
+.law{background:var(--plaster);color:var(--night);border-radius:200px 200px 0 0;margin-top:112px;padding:96px 24px 72px;text-align:center}
+.law p{max-width:56ch;margin:0 auto}
+footer{padding:96px 0 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.phone{display:block;font:500 clamp(24px,3.4vw,38px) "Unbounded Variable",sans-serif;text-decoration:none;margin-bottom:14px}
+.phone:hover{color:var(--amber)}
+footer p{color:var(--mist)}
+@media(max-width:820px){.hero,.services,footer{grid-template-columns:1fr}.hero>div{padding-bottom:0}
+.list li{grid-template-columns:64px 1fr}.list svg{width:64px;height:56px}.price{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glass{transition:none}}
+.win.on{cursor:pointer}
+.win.on:hover .glass,.win.on:focus-visible .glass{fill:#ffdca0}
+.hint{color:var(--mist);font-size:14px;text-align:center;margin-top:10px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(circle,rgba(244,184,96,.11),transparent 65%);pointer-events:none;opacity:0;transition:opacity .4s}
+.house{transition:transform .25s ease-out}
+.list li{cursor:pointer}
+.list h3 button{border:0;padding:0;border-radius:0;font:inherit;text-align:left}
+.list li:hover h3{color:var(--amber)}
+dialog{margin:auto;width:min(420px,100% - 32px);background:var(--deep);color:var(--plaster);border:1px solid var(--line);border-radius:200px 200px 16px 16px;padding:80px 32px 32px;text-align:center}
+dialog::backdrop{background:rgba(5,9,20,.75);backdrop-filter:blur(4px)}
+dialog[open]{animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+dialog p{color:var(--mist);margin:10px 0 18px}
+dialog .price{display:block;margin-bottom:24px}
+dialog .cta{font-size:17px;margin-right:20px}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.house{transition:none}}
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
+.calc label{display:block;margin-bottom:22px}
+.calc input{width:100%;accent-color:var(--amber);margin-top:6px}
+.calc output{float:right;font-weight:600}
+.result{text-align:center}
+.result strong{display:block;font:500 clamp(30px,4.5vw,52px) "Unbounded Variable",sans-serif;color:var(--amber);margin:8px 0 12px}
+.result p{color:var(--mist);font-size:15px}
+.list li{grid-template-columns:96px 1fr auto 48px}
+.fav{padding:0;width:44px;height:44px;font-size:22px}
+.fav[aria-pressed=true]{font-weight:400}
+@media(max-width:820px){.calc{grid-template-columns:1fr;gap:16px}.list li{grid-template-columns:64px 1fr 44px}.list .price{grid-row:2}.fav{grid-column:3;grid-row:1}}
+</style></head><body>
+<p class="notice">Демонстраційний концепт. Це не офіційний сайт агенції «Максимус».</p>
+<div class="wrap">
+<header><a class="logo" href="#">Максимус</a>
+<nav aria-label="Головне меню"><a href="#services">Послуги</a><a href="#objects">Об'єкти</a><a href="#credit">Кредит</a><a href="#law">Юрист</a><a href="#contacts">Контакти</a></nav></header>
+<main>
+<div class="hero">
+<div>
+<h1>Знайдемо ваше вікно у Львові</h1>
+<p class="lead" id="lead" aria-live="polite"></p>
+<div class="tabs" role="group" aria-label="Що вам потрібно">
+<button data-k="buy" aria-pressed="true">Купити</button><button data-k="rent" aria-pressed="false">Орендувати</button><button data-k="sell" aria-pressed="false">Продати</button><button data-k="value" aria-pressed="false">Оцінити</button></div>
+<a class="cta" href="#contacts">Зателефонувати агенції</a>
+</div>
+<div><svg class="house" viewBox="0 0 440 500" role="group" aria-label="Фасад львівської кам'яниці з вікнами">
+<path class="wall" d="M26 62H414V480H26Z"/>
+<path class="roof" d="M14 62L60 22H380L426 62Z"/>
+<path class="line" d="M14 62H426M20 72H420M26 174H414M26 274H414M26 378H414M8 480H432"/>
+<g class="win" data-g="buy"><path class="glass" d="M52 158V112.0A20.0 20.0 0 0 1 92 112.0V158Z"/><path class="frame" d="M72.0 92V158M52 118.0H92"/><path class="sill" d="M46 161H98"/></g><g class="win" data-g="sell"><path class="glass" d="M128 158V112.0A20.0 20.0 0 0 1 168 112.0V158Z"/><path class="frame" d="M148.0 92V158M128 118.0H168"/><path class="sill" d="M122 161H174"/></g><g class="win" data-g="rent"><path class="glass" d="M204 158V112.0A20.0 20.0 0 0 1 244 112.0V158Z"/><path class="frame" d="M224.0 92V158M204 118.0H244"/><path class="sill" d="M198 161H250"/></g><g class="win" data-g="value"><path class="glass" d="M280 158V112.0A20.0 20.0 0 0 1 320 112.0V158Z"/><path class="frame" d="M300.0 92V158M280 118.0H320"/><path class="sill" d="M274 161H326"/></g><g class="win" data-g="buy"><path class="glass" d="M356 158V112.0A20.0 20.0 0 0 1 396 112.0V158Z"/><path class="frame" d="M376.0 92V158M356 118.0H396"/><path class="sill" d="M350 161H402"/></g><g class="win" data-g="rent"><path class="glass" d="M52 258V212.0A20.0 20.0 0 0 1 92 212.0V258Z"/><path class="frame" d="M72.0 192V258M52 218.0H92"/><path class="sill" d="M46 261H98"/></g><g class="win" data-g="buy"><path class="glass" d="M128 258V212.0A20.0 20.0 0 0 1 168 212.0V258Z"/><path class="frame" d="M148.0 192V258M128 218.0H168"/><path class="sill" d="M122 261H174"/></g><g class="win" data-g="value"><path class="glass" d="M204 258V212.0A20.0 20.0 0 0 1 244 212.0V258Z"/><path class="frame" d="M224.0 192V258M204 218.0H244"/><path class="sill" d="M198 261H250"/></g><g class="win" data-g="sell"><path class="glass" d="M280 258V212.0A20.0 20.0 0 0 1 320 212.0V258Z"/><path class="frame" d="M300.0 192V258M280 218.0H320"/><path class="sill" d="M274 261H326"/></g><g class="win" data-g="rent"><path class="glass" d="M356 258V212.0A20.0 20.0 0 0 1 396 212.0V258Z"/><path class="frame" d="M376.0 192V258M356 218.0H396"/><path class="sill" d="M350 261H402"/></g><g class="win" data-g="sell"><path class="glass" d="M52 358V312.0A20.0 20.0 0 0 1 92 312.0V358Z"/><path class="frame" d="M72.0 292V358M52 318.0H92"/><path class="sill" d="M46 361H98"/></g><g class="win" data-g="value"><path class="glass" d="M128 358V312.0A20.0 20.0 0 0 1 168 312.0V358Z"/><path class="frame" d="M148.0 292V358M128 318.0H168"/><path class="sill" d="M122 361H174"/></g><g class="win" data-g="buy"><path class="glass" d="M204 358V312.0A20.0 20.0 0 0 1 244 312.0V358Z"/><path class="frame" d="M224.0 292V358M204 318.0H244"/><path class="sill" d="M198 361H250"/></g><g class="win" data-g="rent"><path class="glass" d="M280 358V312.0A20.0 20.0 0 0 1 320 312.0V358Z"/><path class="frame" d="M300.0 292V358M280 318.0H320"/><path class="sill" d="M274 361H326"/></g><g class="win" data-g="sell"><path class="glass" d="M356 358V312.0A20.0 20.0 0 0 1 396 312.0V358Z"/><path class="frame" d="M376.0 292V358M356 318.0H396"/><path class="sill" d="M350 361H402"/></g>
+<path class="door" d="M186 480V424a34 34 0 0 1 68 0V480Z"/>
+<path class="line" d="M220 390V480"/>
+<g class="shop"><path d="M52 402H156V462H52ZM284 402H388V462H284Z"/></g>
+<text x="220" y="52" text-anchor="middle">Винниченка, 6</text>
+</svg><p class="hint">Натисніть на вікно, що світиться</p></div>
+</div>
+<section id="services"><h2>Чим допомагаємо</h2>
+<div class="services">
+<article><h3>Купівля та продаж</h3><p>Квартири й будинки, виробничі та невиробничі приміщення, господарства, земельні ділянки. Також угоди з кредитом.</p></article>
+<article><h3>Оренда та найм</h3><p>Житло, будівлі й споруди. Допомагаємо з розміщенням студентів.</p></article>
+<article><h3>Обмін і оцінка</h3><p>Обмін житла, оцінка нерухомості та землі.</p></article>
+<article><h3>Документи</h3><p>Оформлення купівлі-продажу та оренди, нотаріальна підтримка.</p></article>
+</div></section>
+<section id="objects"><h2>Приклади об'єктів</h2>
+<p style="color:var(--mist);margin:-16px 0 28px">Вигадані пропозиції, щоб показати, як виглядатиме каталог.</p>
+<div class="bar" role="group" aria-label="Фільтр об'єктів"><button data-f="all" aria-pressed="true">Усі</button><button data-f="buy" aria-pressed="false">Продаж</button><button data-f="rent" aria-pressed="false">Оренда</button><button data-f="fav" aria-pressed="false">Обране</button></div>
+<ul class="list" id="list"></ul><p id="empty" hidden>Тут поки порожньо. Натисніть на серце біля об'єкта, щоб зберегти його.</p></section>
+<section id="credit"><h2>Порахуйте кредит</h2><div class="calc"><div>
+<label>Ціна житла <output id="o1"></output><input type="range" id="r1" min="500000" max="10000000" step="100000" value="3000000"></label>
+<label>Перший внесок <output id="o2"></output><input type="range" id="r2" min="10" max="80" step="5" value="30"></label>
+<label>Строк <output id="o3"></output><input type="range" id="r3" min="1" max="20" value="10"></label>
+<label>Ставка <output id="o4"></output><input type="range" id="r4" min="1" max="30" step="0.5" value="10"></label></div>
+<div class="result">Платіж на місяць<strong id="pay"></strong><p id="total"></p><p>Орієнтовний розрахунок без комісій і страхування. Точні умови дає банк.</p></div></div></section>
+<section class="law" id="law"><h2>Юрист поруч з угодою</h2>
+<p>Консультації, перевірка та супровід договорів і операцій з нерухомістю, складання процесуальних документів, представництво в суді та органах влади.</p></section>
+<footer id="contacts">
+<div><h2>Подзвоніть нам</h2>
+<a class="phone" href="tel:+380504309717">050 430 97 17</a>
+<a class="phone" href="tel:+380975583534">097 558 35 34</a></div>
+<div><h3>Офіс</h3><p>Львів, вул. Винниченка, 6, 4 поверх</p>
+<p>Понеділок–п'ятниця, 9:00–17:00</p>
+<p><a href="https://www.google.com/maps/search/?api=1&query=Львів+Винниченка+6" target="_blank" rel="noopener">Відкрити на карті</a></p></div>
+</footer>
+</main></div>
+<div class="glow" aria-hidden="true"></div><canvas id="snow" aria-hidden="true"></canvas>
+<dialog id="card" aria-labelledby="ct"><h3 id="ct"></h3><p id="cd"></p><span class="price" id="cp"></span>
+<a class="cta" href="tel:+380504309717">Подзвонити</a><button id="close">Закрити</button></dialog>
+<script>
+const leads={buy:"Квартира, будинок чи ділянка. Підберемо варіанти й супроводимо угоду до підписання.",
+rent:"Житло, офіс або приміщення під справу, зокрема й кімнати для студентів.",
+sell:"Знайдемо покупця та оформимо документи, щоб вам не довелося розбиратися самим.",
+value:"Оцінимо квартиру, будинок чи землю, щоб ви знали реальну ціну до переговорів."};
+const tabs=document.querySelectorAll('.tabs button');
+function pick(k){tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+document.getElementById('lead').textContent=leads[k];
+document.querySelectorAll('.win').forEach(w=>w.classList.toggle('on',w.dataset.g===k));}
+tabs.forEach(b=>b.onclick=()=>pick(b.dataset.k));pick('buy');
+const items=[["buy","2-кімнатна квартира, Личаків","58 м², 3 поверх, високі стелі","$92 000"],
+["rent","1-кімнатна біля центру","36 м², з меблями","14 000 грн/міс"],
+["buy","Будинок з ділянкою, Брюховичі","140 м², 6 соток","$165 000"],
+["rent","Офіс на першому поверсі","64 м², окремий вхід","28 000 грн/міс"]];
+const icon='<svg viewBox="0 0 96 72" aria-hidden="true"><path d="M32 72V36a16 16 0 0 1 32 0V72Z" fill="#f4b860"/><path d="M48 20V72M32 44H64" stroke="#8a5a1d" stroke-width="2"/></svg>';
+document.getElementById('list').innerHTML=items.map(i=>`<li data-t="${i[0]}">${icon}<div><h3>${i[1]}</h3><p>${i[2]}. ${i[0]==="buy"?"Продаж":"Оренда"}, приклад</p></div><span class="price">${i[3]}</span></li>`).join('');
+const fs=document.querySelectorAll('.bar button');
+fs.forEach(b=>b.onclick=()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('#list li').forEach(l=>l.hidden=b.dataset.f==='fav'?!l.querySelector('.fav[aria-pressed=true]'):b.dataset.f!=='all'&&l.dataset.t!==b.dataset.f);
+$('empty').hidden=!!document.querySelector('#list li:not([hidden])');});
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const card=document.getElementById('card'),$=id=>document.getElementById(id);
+function show(t,d,p){$('ct').textContent=t;$('cd').textContent=d;$('cp').textContent=p;card.showModal();}
+const open=i=>show(items[i][1],items[i][2]+'. Вигаданий приклад.',items[i][3]);
+$('close').onclick=()=>card.close();
+card.onclick=e=>{if(e.target===card)card.close()};
+[...$('list').children].forEach((li,i)=>{const h=li.querySelector('h3');h.innerHTML='<button>'+h.textContent+'</button>';li.onclick=()=>open(i)});
+
+// lit windows open a listing or an offer
+const offers={sell:['Продаєте житло?','Оцінимо, підготуємо документи й знайдемо покупця.'],value:['Скільки коштує ваше житло?','Зателефонуйте, і домовимося про оцінку.']};
+const wins=[...document.querySelectorAll('.win')];
+function act(w){const k=w.dataset.g;if(offers[k])return show(...offers[k],'');
+ const ids=items.map((x,i)=>i).filter(i=>items[i][0]===k),n=wins.filter(x=>x.dataset.g===k).indexOf(w);open(ids[n%ids.length]);}
+wins.forEach(w=>{w.onclick=()=>w.classList.contains('on')&&act(w);
+ w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(w)}};});
+let timers=[];
+function light(k,step){timers.forEach(clearTimeout);timers=[];let n=0;
+ wins.forEach(w=>{const on=w.dataset.g===k;w.classList.remove('on');
+  if(on){w.setAttribute('tabindex','0');w.setAttribute('role','button');w.setAttribute('aria-label','Переглянути пропозицію');
+   timers.push(setTimeout(()=>w.classList.add('on'),calm?0:n++*step));}
+  else['tabindex','role','aria-label'].forEach(a=>w.removeAttribute(a));});}
+tabs.forEach(b=>b.addEventListener('click',()=>light(b.dataset.k,90)));
+light('buy',350);
+
+// animated filtering
+fs.forEach(b=>{const f=b.onclick;b.onclick=()=>document.startViewTransition&&!calm?document.startViewTransition(f):f()});
+[...$('list').children].forEach((li,i)=>li.style.viewTransitionName='item'+i);
+
+if(!calm){
+ // cursor light and slight facade tilt
+ const glow=document.querySelector('.glow'),house=document.querySelector('.house');
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
+  glow.style.opacity=1;glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  house.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*5}deg)`;});
+ // December snow
+ const c=$('snow'),g=c.getContext('2d');let W,H;
+ const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener('resize',size);
+ const flakes=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.6,v:Math.random()*.5+.25}));
+ let last=performance.now();
+ (function tick(t){const d=Math.min((t-last)/16.7,3);last=t;g.clearRect(0,0,W,H);g.fillStyle='rgba(236,232,222,.6)';
+  for(const f of flakes){f.y=(f.y+f.v*d/H)%1;g.beginPath();g.arc(f.x*W+Math.sin(f.y*12+f.r*5)*14,f.y*H,f.r,0,7);g.fill();}
+  requestAnimationFrame(tick);})(last);
+}
+
+// favourites
+let saved=[];try{saved=JSON.parse(localStorage.getItem('fav'))||[]}catch(e){}
+[...$('list').children].forEach((li,i)=>{const b=document.createElement('button');b.className='fav';b.setAttribute('aria-label','В обране: '+items[i][1]);
+ const draw=()=>{const on=saved.includes(i);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'};draw();
+ b.onclick=e=>{e.stopPropagation();saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];draw();
+  try{localStorage.setItem('fav',JSON.stringify(saved))}catch(e){}
+  const a=document.querySelector('.bar [aria-pressed=true]');if(a.dataset.f==='fav')a.click();};
+ li.append(b);});
+// loan calculator (annuity)
+const uah=n=>Math.round(n).toLocaleString('uk-UA')+' грн';
+function calc(){const price=+$('r1').value,down=+$('r2').value,years=+$('r3').value,rate=+$('r4').value;
+ const loan=price*(1-down/100),m=rate/1200,n=years*12,pay=loan*m/(1-(1+m)**-n);
+ $('o1').textContent=uah(price);$('o2').textContent=down+'% ('+uah(price*down/100)+')';
+ $('o3').textContent='років: '+years;$('o4').textContent=rate+'% річних';
+ $('pay').textContent=uah(pay);$('total').textContent='Переплата за весь строк: '+uah(pay*n-loan);}
+['r1','r2','r3','r4'].forEach(i=>$(i).oninput=calc);calc();
+</script></body></html>
